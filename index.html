@@ -1,1 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les mots à retenir – CE2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff7e6; --ink:#2b2a4c; --muted:#6b6a8a; --card:#ffffff; --line:#f0dfb8;
+  --brand:#6c4cf1; --brand-d:#5238c9; --ok:#1fa971; --ko:#ef5b5b;
+  --nom:#3b82f6; --adj:#f59e0b; --verbe:#ec4899; --inv:#10b981; --expr:#8b5cf6;
+  --shadow:0 6px 0 rgba(43,42,76,.12);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1d1b3a; --ink:#f4f1ff; --muted:#aaa8d0; --card:#2a2750; --line:#3d3a6e; --shadow:0 6px 0 rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo 2","Comic Sans MS","Trebuchet MS",system-ui,sans-serif;font-size:18px;line-height:1.35}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 60px}
+h1{margin:0;font-size:clamp(28px,5vw,42px);font-weight:800;text-align:center}
+h1 span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+.sub{text-align:center;color:var(--muted);margin:2px 0 18px}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-4deg)}}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.panel h2{margin:0 0 8px;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.panel h2 small{font-weight:500;color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-weight:700;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;transition:transform .12s,background .12s}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip.all{border-style:dashed}
+.chip.t[aria-pressed=true]{background:var(--c);border-color:var(--c)}
+.chip:focus-visible,.btn:focus-visible,.card:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;color:var(--muted);font-size:16px}
+.opts label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.opts input{width:20px;height:20px;accent-color:var(--brand)}
+.num{display:flex;align-items:center;gap:6px}
+.num input{font:inherit;font-weight:800;width:72px;text-align:center;border:2px solid var(--line);border-radius:12px;padding:4px;background:transparent;color:var(--ink)}
+.btn{font:inherit;font-weight:800;border:0;border-radius:18px;padding:12px 22px;cursor:pointer;color:#fff;background:var(--brand);box-shadow:0 5px 0 var(--brand-d);transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--brand-d)}
+.btn.big{font-size:26px;padding:14px 34px;background:#ff7a1a;box-shadow:0 6px 0 #c85a08}
+.btn.big:active{box-shadow:0 2px 0 #c85a08}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:18px 0}
+.count{font-weight:700}
+.count b{color:var(--brand)}
+.stage{min-height:120px}
+.empty{text-align:center;color:var(--muted);padding:34px 10px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{position:relative;perspective:900px;height:210px;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:center;animation:pop .35s both}
+@keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+.inner{position:absolute;inset:0;transition:transform .5s;transform-style:preserve-3d}
+.card.open .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px;box-shadow:var(--shadow)}
+.front{background:linear-gradient(145deg,#8a6bff,#6c4cf1);color:#fff}
+.front .lbl{font-size:16px;opacity:.85;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.front .n{font-size:84px;font-weight:800;line-height:1}
+.front .tap{font-size:15px;opacity:.9;margin-top:4px}
+.back{transform:rotateY(180deg);background:var(--card);border:4px solid var(--c,var(--brand))}
+.back .w{font-size:clamp(26px,4.2vw,36px);font-weight:800;line-height:1.1;word-break:break-word}
+.back .meta{font-size:14px;color:var(--muted);font-weight:700}
+.badge{display:inline-block;color:#fff;background:var(--c);border-radius:999px;padding:1px 10px;font-size:14px;font-weight:700}
+.hint{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.front .hint .badge{background:rgba(255,255,255,.25)}
+.judge{display:flex;gap:8px;margin-top:8px}
+.judge span,.say{font:inherit;font-weight:800;font-size:15px;border:0;border-radius:12px;padding:5px 10px;cursor:pointer;color:#fff}
+.judge .y{background:var(--ok)} .judge .no{background:var(--ko)}
+.front .say.listen{background:#fff;color:var(--brand-d);border:0;font-size:18px;padding:6px 16px;margin-top:6px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.say{background:transparent;color:var(--ink);border:2px solid var(--line);padding:2px 10px;font-size:16px}
+.card.done-ok .back{background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.card.done-ko .back{background:color-mix(in srgb,var(--ko) 14%,var(--card))}
+.score{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-weight:800;margin-top:6px}
+.score div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:4px 14px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-weight:700;transition:transform .3s;z-index:9}
+#toast.on{transform:translate(-50%,0)}
+.boom{position:fixed;pointer-events:none;font-size:28px;z-index:8;animation:fly 1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media (max-width:520px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.card{height:190px}.front .n{font-size:68px}.btn.big{font-size:22px;padding:12px 24px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><span>🎨</span> Les mots à retenir <span>🎵</span></h1>
+  <p class="sub">Choisis tes dictées, tire des mots au hasard, retrouve-les… puis retourne la carte pour vérifier !</p>
+
+  <section class="panel">
+    <h2>1. Quelles dictées ? <small id="dictInfo"></small></h2>
+    <div class="chips" id="dictChips"></div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Quels types de mots ?</h2>
+    <div class="chips" id="typeChips"></div>
+  </section>
+
+  <section class="panel">
+    <div class="row">
+      <h2 style="margin:0">3. Combien de mots ?</h2>
+      <div class="chips" id="qtyChips"></div>
+      <div class="num"><label for="qty">ou</label><input id="qty" type="number" min="1" max="328" inputmode="numeric" value="5"></div>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optHint"> Afficher des indices (dictée et type de mot)</label>
+      <label><input type="checkbox" id="optNoRepeat" checked> Ne pas retirer les mots déjà tirés</label>
+      <label><input type="checkbox" id="optSort"> Ranger les cartes dans l'ordre des numéros</label>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button class="btn big" id="draw">🎲 Tirer au sort !</button>
+    <button class="btn alt" id="revealAll" disabled>👀 Tout retourner</button>
+    <button class="btn alt" id="redo" disabled>🔁 Revoir les mots ratés</button>
+    <button class="btn alt" id="reset">🧹 Tout remettre à zéro</button>
+  </div>
+  <p class="count" style="text-align:center;margin:0 0 6px" id="poolInfo"></p>
+
+  <div class="score" id="score" hidden>
+    <div>✅ Réussis : <span id="sOk">0</span></div>
+    <div>❌ À revoir : <span id="sKo">0</span></div>
+  </div>
+
+  <div class="stage" id="stage"><div class="empty">Appuie sur « Tirer au sort ! » 🎉</div></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const WORDS = [{"n":1,"d":1,"m":"le peintre","t":"Nom"},{"n":2,"d":1,"m":"un artiste","t":"Nom"},{"n":3,"d":1,"m":"la peinture","t":"Nom"},{"n":4,"d":1,"m":"la couleur","t":"Nom"},{"n":5,"d":1,"m":"la forme","t":"Nom"},{"n":6,"d":1,"m":"la ligne","t":"Nom"},{"n":7,"d":1,"m":"le bleu","t":"Nom"},{"n":8,"d":1,"m":"le rouge","t":"Nom"},{"n":9,"d":1,"m":"le jaune","t":"Nom"},{"n":10,"d":1,"m":"le vert","t":"Nom"},{"n":11,"d":1,"m":"l'orange","t":"Nom"},{"n":12,"d":1,"m":"le violet","t":"Nom"},{"n":13,"d":1,"m":"le marron","t":"Nom"},{"n":14,"d":1,"m":"le rose","t":"Nom"},{"n":15,"d":1,"m":"le noir","t":"Nom"},{"n":16,"d":1,"m":"le blanc","t":"Nom"},{"n":17,"d":1,"m":"le gris","t":"Nom"},{"n":18,"d":1,"m":"le mauve","t":"Nom"},{"n":19,"d":1,"m":"le carré","t":"Nom"},{"n":20,"d":1,"m":"le rond","t":"Nom"},{"n":21,"d":1,"m":"le triangle","t":"Nom"},{"n":22,"d":1,"m":"la réalité","t":"Nom"},{"n":23,"d":1,"m":"primaire","t":"Adjectif"},{"n":24,"d":1,"m":"secondaire","t":"Adjectif"},{"n":25,"d":1,"m":"géométrique","t":"Adjectif"},{"n":26,"d":1,"m":"foncé","t":"Adjectif"},{"n":27,"d":1,"m":"clair","t":"Adjectif"},{"n":28,"d":1,"m":"ondulé","t":"Adjectif"},{"n":29,"d":1,"m":"droit","t":"Adjectif"},{"n":30,"d":1,"m":"courbe","t":"Adjectif"},{"n":31,"d":1,"m":"pointillé","t":"Adjectif"},{"n":32,"d":1,"m":"flou","t":"Adjectif"},{"n":33,"d":1,"m":"net","t":"Adjectif"},{"n":34,"d":1,"m":"peindre","t":"Verbe"},{"n":35,"d":1,"m":"utiliser","t":"Verbe"},{"n":36,"d":1,"m":"chercher","t":"Verbe"},{"n":37,"d":1,"m":"mélanger","t":"Verbe"},{"n":38,"d":1,"m":"tracer","t":"Verbe"},{"n":39,"d":1,"m":"dessiner","t":"Verbe"},{"n":40,"d":1,"m":"représenter","t":"Verbe"},{"n":41,"d":2,"m":"la musique","t":"Nom"},{"n":42,"d":2,"m":"la mélodie","t":"Nom"},{"n":43,"d":2,"m":"le ballet","t":"Nom"},{"n":44,"d":2,"m":"un instrument","t":"Nom"},{"n":45,"d":2,"m":"la clarinette","t":"Nom"},{"n":46,"d":2,"m":"le vent","t":"Nom"},{"n":47,"d":2,"m":"le cuivre","t":"Nom"},{"n":48,"d":2,"m":"le bois","t":"Nom"},{"n":49,"d":2,"m":"la corde","t":"Nom"},{"n":50,"d":2,"m":"la percussion","t":"Nom"},{"n":51,"d":2,"m":"le piano","t":"Nom"},{"n":52,"d":2,"m":"la trompette","t":"Nom"},{"n":53,"d":2,"m":"le tambour","t":"Nom"},{"n":54,"d":2,"m":"la flûte","t":"Nom"},{"n":55,"d":2,"m":"le violon","t":"Nom"},{"n":56,"d":2,"m":"le morceau","t":"Nom"},{"n":57,"d":2,"m":"l'œuvre","t":"Nom"},{"n":58,"d":2,"m":"le monde","t":"Nom"},{"n":59,"d":2,"m":"la harpe","t":"Nom"},{"n":60,"d":2,"m":"la guitare","t":"Nom"},{"n":61,"d":2,"m":"fort","t":"Adjectif"},{"n":62,"d":2,"m":"doux","t":"Adjectif"},{"n":63,"d":2,"m":"aigu","t":"Adjectif"},{"n":64,"d":2,"m":"grave","t":"Adjectif"},{"n":65,"d":2,"m":"lent","t":"Adjectif"},{"n":66,"d":2,"m":"rapide","t":"Adjectif"},{"n":67,"d":2,"m":"français","t":"Adjectif"},{"n":68,"d":2,"m":"connu","t":"Adjectif"},{"n":69,"d":2,"m":"composer","t":"Verbe"},{"n":70,"d":2,"m":"inventer","t":"Verbe"},{"n":71,"d":2,"m":"jouer","t":"Verbe"},{"n":72,"d":2,"m":"imaginer","t":"Verbe"},{"n":73,"d":2,"m":"comme","t":"Mot invariable"},{"n":74,"d":2,"m":"pour","t":"Mot invariable"},{"n":75,"d":2,"m":"d'abord","t":"Mot invariable"},{"n":76,"d":2,"m":"ensuite","t":"Mot invariable"},{"n":77,"d":2,"m":"enfin","t":"Mot invariable"},{"n":78,"d":2,"m":"pendant","t":"Mot invariable"},{"n":79,"d":2,"m":"ainsi","t":"Mot invariable"},{"n":80,"d":2,"m":"plus","t":"Mot invariable"},{"n":81,"d":3,"m":"la sculpture","t":"Nom"},{"n":82,"d":3,"m":"l'œil / les yeux","t":"Nom"},{"n":83,"d":3,"m":"le nez","t":"Nom"},{"n":84,"d":3,"m":"la joue","t":"Nom"},{"n":85,"d":3,"m":"la bouche","t":"Nom"},{"n":86,"d":3,"m":"le menton","t":"Nom"},{"n":87,"d":3,"m":"l'oreille","t":"Nom"},{"n":88,"d":3,"m":"le cheveu","t":"Nom"},{"n":89,"d":3,"m":"les cheveux","t":"Nom"},{"n":90,"d":3,"m":"le cou","t":"Nom"},{"n":91,"d":3,"m":"le cil","t":"Nom"},{"n":92,"d":3,"m":"le sourcil","t":"Nom"},{"n":93,"d":3,"m":"les épaules","t":"Nom"},{"n":94,"d":3,"m":"le front","t":"Nom"},{"n":95,"d":3,"m":"la lèvre","t":"Nom"},{"n":96,"d":3,"m":"le marbre","t":"Nom"},{"n":97,"d":3,"m":"la fille","t":"Nom"},{"n":98,"d":3,"m":"la fillette","t":"Nom"},{"n":99,"d":3,"m":"la douceur","t":"Nom"},{"n":100,"d":3,"m":"le regard","t":"Nom"},{"n":101,"d":3,"m":"beau / belle","t":"Adjectif"},{"n":102,"d":3,"m":"doux","t":"Adjectif"},{"n":103,"d":3,"m":"clair","t":"Adjectif"},{"n":104,"d":3,"m":"foncé","t":"Adjectif"},{"n":105,"d":3,"m":"sérieux","t":"Adjectif"},{"n":106,"d":3,"m":"petit","t":"Adjectif"},{"n":107,"d":3,"m":"plein","t":"Adjectif"},{"n":108,"d":3,"m":"courbe","t":"Adjectif"},{"n":109,"d":3,"m":"représenter","t":"Verbe"},{"n":110,"d":3,"m":"lever","t":"Verbe"},{"n":111,"d":3,"m":"laisser","t":"Verbe"},{"n":112,"d":3,"m":"dresser","t":"Verbe"},{"n":113,"d":3,"m":"en avant","t":"Mot invariable"},{"n":114,"d":3,"m":"en arrière","t":"Mot invariable"},{"n":115,"d":3,"m":"avec","t":"Mot invariable"},{"n":116,"d":3,"m":"sans","t":"Mot invariable"},{"n":117,"d":3,"m":"à la fois","t":"Mot invariable"},{"n":118,"d":3,"m":"vers","t":"Mot invariable"},{"n":119,"d":3,"m":"plus","t":"Mot invariable"},{"n":120,"d":3,"m":"moins","t":"Mot invariable"},{"n":121,"d":4,"m":"le printemps","t":"Nom"},{"n":122,"d":4,"m":"l'été","t":"Nom"},{"n":123,"d":4,"m":"l'automne","t":"Nom"},{"n":124,"d":4,"m":"l'hiver","t":"Nom"},{"n":125,"d":4,"m":"un tableau","t":"Nom"},{"n":126,"d":4,"m":"le portrait","t":"Nom"},{"n":127,"d":4,"m":"le nom","t":"Nom"},{"n":128,"d":4,"m":"un fruit","t":"Nom"},{"n":129,"d":4,"m":"un légume","t":"Nom"},{"n":130,"d":4,"m":"un élément","t":"Nom"},{"n":131,"d":4,"m":"un personnage","t":"Nom"},{"n":132,"d":4,"m":"le visage","t":"Nom"},{"n":133,"d":4,"m":"la pomme","t":"Nom"},{"n":134,"d":4,"m":"la poire","t":"Nom"},{"n":135,"d":4,"m":"le champignon","t":"Nom"},{"n":136,"d":4,"m":"la joue","t":"Nom"},{"n":137,"d":4,"m":"le nez","t":"Nom"},{"n":138,"d":4,"m":"l'oreille","t":"Nom"},{"n":139,"d":4,"m":"la châtaigne","t":"Nom"},{"n":140,"d":4,"m":"le temps","t":"Nom"},{"n":141,"d":4,"m":"important","t":"Adjectif"},{"n":142,"d":4,"m":"autre","t":"Adjectif"},{"n":143,"d":4,"m":"naturel","t":"Adjectif"},{"n":144,"d":4,"m":"simple","t":"Adjectif"},{"n":145,"d":4,"m":"sérieux","t":"Adjectif"},{"n":146,"d":4,"m":"nombreux","t":"Adjectif"},{"n":147,"d":4,"m":"beau / belle","t":"Adjectif"},{"n":148,"d":4,"m":"magnifique","t":"Adjectif"},{"n":149,"d":4,"m":"assembler","t":"Verbe"},{"n":150,"d":4,"m":"composer","t":"Verbe"},{"n":151,"d":4,"m":"remplacer","t":"Verbe"},{"n":152,"d":4,"m":"former","t":"Verbe"},{"n":153,"d":4,"m":"comme","t":"Mot invariable"},{"n":154,"d":4,"m":"ainsi que","t":"Mot invariable"},{"n":155,"d":4,"m":"pour","t":"Mot invariable"},{"n":156,"d":4,"m":"déjà","t":"Mot invariable"},{"n":157,"d":4,"m":"à la fois","t":"Mot invariable"},{"n":158,"d":4,"m":"au début","t":"Mot invariable"},{"n":159,"d":4,"m":"à la fin","t":"Mot invariable"},{"n":160,"d":4,"m":"d'abord","t":"Mot invariable"},{"n":161,"d":5,"m":"la chambre","t":"Nom"},{"n":162,"d":5,"m":"le lit","t":"Nom"},{"n":163,"d":5,"m":"la fenêtre","t":"Nom"},{"n":164,"d":5,"m":"la table","t":"Nom"},{"n":165,"d":5,"m":"le meuble","t":"Nom"},{"n":166,"d":5,"m":"le miroir","t":"Nom"},{"n":167,"d":5,"m":"la serviette","t":"Nom"},{"n":168,"d":5,"m":"la cruche","t":"Nom"},{"n":169,"d":5,"m":"la salle","t":"Nom"},{"n":170,"d":5,"m":"le tableau","t":"Nom"},{"n":171,"d":5,"m":"le côté","t":"Nom"},{"n":172,"d":5,"m":"le tapis","t":"Nom"},{"n":173,"d":5,"m":"un oreiller","t":"Nom"},{"n":174,"d":5,"m":"le fauteuil","t":"Nom"},{"n":175,"d":5,"m":"le mur","t":"Nom"},{"n":176,"d":5,"m":"la chaise","t":"Nom"},{"n":177,"d":5,"m":"riche","t":"Adjectif"},{"n":178,"d":5,"m":"pauvre","t":"Adjectif"},{"n":179,"d":5,"m":"simple","t":"Adjectif"},{"n":180,"d":5,"m":"joli","t":"Adjectif"},{"n":181,"d":5,"m":"petit","t":"Adjectif"},{"n":182,"d":5,"m":"grand","t":"Adjectif"},{"n":183,"d":5,"m":"rangé","t":"Adjectif"},{"n":184,"d":5,"m":"désordonné","t":"Adjectif"},{"n":185,"d":5,"m":"peindre","t":"Verbe"},{"n":186,"d":5,"m":"dormir","t":"Verbe"},{"n":187,"d":5,"m":"accrocher","t":"Verbe"},{"n":188,"d":5,"m":"lire","t":"Verbe"},{"n":189,"d":5,"m":"habiter","t":"Verbe"},{"n":190,"d":5,"m":"rêver","t":"Verbe"},{"n":191,"d":5,"m":"se laver","t":"Verbe"},{"n":192,"d":5,"m":"décorer","t":"Verbe"},{"n":193,"d":5,"m":"à gauche","t":"Mot invariable"},{"n":194,"d":5,"m":"à droite","t":"Mot invariable"},{"n":195,"d":5,"m":"à côté","t":"Mot invariable"},{"n":196,"d":5,"m":"donc","t":"Mot invariable"},{"n":197,"d":5,"m":"chez","t":"Mot invariable"},{"n":198,"d":5,"m":"car","t":"Mot invariable"},{"n":199,"d":5,"m":"sous","t":"Mot invariable"},{"n":200,"d":5,"m":"sur","t":"Mot invariable"},{"n":201,"d":6,"m":"une histoire","t":"Nom"},{"n":202,"d":6,"m":"un livre","t":"Nom"},{"n":203,"d":6,"m":"un accident","t":"Nom"},{"n":204,"d":6,"m":"un âge","t":"Nom"},{"n":205,"d":6,"m":"un an","t":"Nom"},{"n":206,"d":6,"m":"la suite","t":"Nom"},{"n":207,"d":6,"m":"un sellier","t":"Nom"},{"n":208,"d":6,"m":"un poinçon","t":"Nom"},{"n":209,"d":6,"m":"un maillet","t":"Nom"},{"n":210,"d":6,"m":"une alène","t":"Nom"},{"n":211,"d":6,"m":"un harnais","t":"Nom"},{"n":212,"d":6,"m":"une leçon","t":"Nom"},{"n":213,"d":6,"m":"la vue","t":"Nom"},{"n":214,"d":6,"m":"l'ouïe","t":"Nom"},{"n":215,"d":6,"m":"le toucher","t":"Nom"},{"n":216,"d":6,"m":"l'odorat","t":"Nom"},{"n":217,"d":6,"m":"le goût","t":"Nom"},{"n":218,"d":6,"m":"un sens","t":"Nom"},{"n":219,"d":6,"m":"le courage","t":"Nom"},{"n":220,"d":6,"m":"l'humanité","t":"Nom"},{"n":221,"d":6,"m":"la persévérance","t":"Nom"},{"n":222,"d":6,"m":"la preuve","t":"Nom"},{"n":223,"d":6,"m":"un mendiant","t":"Nom"},{"n":224,"d":6,"m":"des haillons","t":"Nom"},{"n":225,"d":6,"m":"aveugle","t":"Adjectif"},{"n":226,"d":6,"m":"persévérant","t":"Adjectif"},{"n":227,"d":6,"m":"courageux","t":"Adjectif"},{"n":228,"d":6,"m":"nombreux","t":"Adjectif"},{"n":229,"d":6,"m":"utiliser","t":"Verbe"},{"n":230,"d":6,"m":"faire","t":"Verbe"},{"n":231,"d":6,"m":"raconter","t":"Verbe"},{"n":232,"d":6,"m":"pouvoir","t":"Verbe"},{"n":233,"d":6,"m":"devenir","t":"Verbe"},{"n":234,"d":6,"m":"polir","t":"Verbe"},{"n":235,"d":6,"m":"se blesser","t":"Verbe"},{"n":236,"d":6,"m":"claudiquer","t":"Verbe"},{"n":237,"d":6,"m":"parce que","t":"Expression"},{"n":238,"d":6,"m":"à la suite de","t":"Expression"},{"n":239,"d":6,"m":"à l'âge de","t":"Expression"},{"n":240,"d":6,"m":"donc","t":"Expression"},{"n":241,"d":7,"m":"un institut","t":"Nom"},{"n":242,"d":7,"m":"un enfant","t":"Nom"},{"n":243,"d":7,"m":"un atelier","t":"Nom"},{"n":244,"d":7,"m":"une alène","t":"Nom"},{"n":245,"d":7,"m":"une école","t":"Nom"},{"n":246,"d":7,"m":"un professeur","t":"Nom"},{"n":247,"d":7,"m":"la grammaire","t":"Nom"},{"n":248,"d":7,"m":"l'arithmétique","t":"Nom"},{"n":249,"d":7,"m":"l'histoire","t":"Nom"},{"n":250,"d":7,"m":"la géographie","t":"Nom"},{"n":251,"d":7,"m":"la musique","t":"Nom"},{"n":252,"d":7,"m":"le monde","t":"Nom"},{"n":253,"d":7,"m":"le père","t":"Nom"},{"n":254,"d":7,"m":"la mère","t":"Nom"},{"n":255,"d":7,"m":"un ami","t":"Nom"},{"n":256,"d":7,"m":"un alphabet","t":"Nom"},{"n":257,"d":7,"m":"une méthode","t":"Nom"},{"n":258,"d":7,"m":"une personne","t":"Nom"},{"n":259,"d":7,"m":"un point","t":"Nom"},{"n":260,"d":7,"m":"un soldat","t":"Nom"},{"n":261,"d":7,"m":"un capitaine","t":"Nom"},{"n":262,"d":7,"m":"la fermeté","t":"Nom"},{"n":263,"d":7,"m":"la bienveillance","t":"Nom"},{"n":264,"d":7,"m":"la gentillesse","t":"Nom"},{"n":265,"d":7,"m":"accueilli","t":"Adjectif"},{"n":266,"d":7,"m":"nombreux","t":"Adjectif"},{"n":267,"d":7,"m":"aveugle","t":"Adjectif"},{"n":268,"d":7,"m":"saillant","t":"Adjectif"},{"n":269,"d":7,"m":"accueillir","t":"Verbe"},{"n":270,"d":7,"m":"lire","t":"Verbe"},{"n":271,"d":7,"m":"écrire","t":"Verbe"},{"n":272,"d":7,"m":"se blesser","t":"Verbe"},{"n":273,"d":7,"m":"rencontrer","t":"Verbe"},{"n":274,"d":7,"m":"faire","t":"Verbe"},{"n":275,"d":7,"m":"souhaiter","t":"Verbe"},{"n":276,"d":7,"m":"améliorer","t":"Verbe"},{"n":277,"d":7,"m":"inventer","t":"Verbe"},{"n":278,"d":7,"m":"apprendre","t":"Verbe"},{"n":279,"d":7,"m":"venir","t":"Verbe"},{"n":280,"d":7,"m":"polir","t":"Verbe"},{"n":281,"d":7,"m":"mais","t":"Mot invariable"},{"n":282,"d":7,"m":"parce que","t":"Mot invariable"},{"n":283,"d":7,"m":"là-bas","t":"Mot invariable"},{"n":284,"d":7,"m":"donc","t":"Mot invariable"},{"n":285,"d":7,"m":"par-dessus","t":"Mot invariable"},{"n":286,"d":7,"m":"mais","t":"Mot invariable"},{"n":287,"d":7,"m":"finalement","t":"Mot invariable"},{"n":288,"d":7,"m":"déjà","t":"Mot invariable"},{"n":289,"d":8,"m":"un paysage","t":"Nom"},{"n":290,"d":8,"m":"la montagne","t":"Nom"},{"n":291,"d":8,"m":"la campagne","t":"Nom"},{"n":292,"d":8,"m":"une empreinte","t":"Nom"},{"n":293,"d":8,"m":"le printemps","t":"Nom"},{"n":294,"d":8,"m":"l'été","t":"Nom"},{"n":295,"d":8,"m":"l'automne","t":"Nom"},{"n":296,"d":8,"m":"l'hiver","t":"Nom"},{"n":297,"d":8,"m":"la peinture","t":"Nom"},{"n":298,"d":8,"m":"un village","t":"Nom"},{"n":299,"d":8,"m":"les gens","t":"Nom"},{"n":300,"d":8,"m":"le quotidien","t":"Nom"},{"n":301,"d":8,"m":"le froid","t":"Nom"},{"n":302,"d":8,"m":"la neige","t":"Nom"},{"n":303,"d":8,"m":"un chasseur","t":"Nom"},{"n":304,"d":8,"m":"un chien","t":"Nom"},{"n":305,"d":8,"m":"chaud","t":"Adjectif"},{"n":306,"d":8,"m":"froid","t":"Adjectif"},{"n":307,"d":8,"m":"enneigé","t":"Adjectif"},{"n":308,"d":8,"m":"couvert","t":"Adjectif"},{"n":309,"d":8,"m":"hivernal","t":"Adjectif"},{"n":310,"d":8,"m":"glacial","t":"Adjectif"},{"n":311,"d":8,"m":"nuageux","t":"Adjectif"},{"n":312,"d":8,"m":"nombreux","t":"Adjectif"},{"n":313,"d":8,"m":"laisser","t":"Verbe"},{"n":314,"d":8,"m":"peindre","t":"Verbe"},{"n":315,"d":8,"m":"rentrer","t":"Verbe"},{"n":316,"d":8,"m":"raconter","t":"Verbe"},{"n":317,"d":8,"m":"préférer","t":"Verbe"},{"n":318,"d":8,"m":"rester","t":"Verbe"},{"n":319,"d":8,"m":"rapporter","t":"Verbe"},{"n":320,"d":8,"m":"se réchauffer","t":"Verbe"},{"n":321,"d":8,"m":"malgré","t":"Mot invariable"},{"n":322,"d":8,"m":"beaucoup","t":"Mot invariable"},{"n":323,"d":8,"m":"dedans","t":"Mot invariable"},{"n":324,"d":8,"m":"dehors","t":"Mot invariable"},{"n":325,"d":8,"m":"au lieu de","t":"Mot invariable"},{"n":326,"d":8,"m":"dans","t":"Mot invariable"},{"n":327,"d":8,"m":"d'abord","t":"Mot invariable"},{"n":328,"d":8,"m":"déjà","t":"Mot invariable"}];
+
+const TYPES = [
+  {k:"Nom",label:"Noms",c:"var(--nom)"},
+  {k:"Adjectif",label:"Adjectifs",c:"var(--adj)"},
+  {k:"Verbe",label:"Verbes",c:"var(--verbe)"},
+  {k:"Mot invariable",label:"Mots invariables",c:"var(--inv)"},
+  {k:"Expression",label:"Expressions",c:"var(--expr)"}
+];
+const typeColor = k => (TYPES.find(t=>t.k===k)||{}).c || "var(--brand)";
+const DICTS = [...new Set(WORDS.map(w=>w.d))].sort((a,b)=>a-b);
+const $ = id => document.getElementById(id);
+
+let selD = new Set(DICTS), selT = new Set(TYPES.map(t=>t.k));
+let drawn = new Set();          // numéros déjà tirés (sans remise)
+let current = [];               // cartes affichées
+let missed = new Set();         // numéros ratés dans la série en cours / historique
+let results = {};               // n -> 'ok' | 'ko'
+
+try{
+  const s = JSON.parse(localStorage.getItem("mots-ce2")||"null");
+  if(s){
+    if(Array.isArray(s.d)) selD = new Set(s.d.filter(x=>DICTS.includes(x)));
+    if(Array.isArray(s.t)) selT = new Set(s.t.filter(x=>TYPES.some(t=>t.k===x)));
+    if(s.q) $("qty").value = s.q;
+    $("optHint").checked = !!s.hint; $("optNoRepeat").checked = s.nr!==false; $("optSort").checked = !!s.sort;
+  }
+}catch(e){}
+function save(){
+  try{localStorage.setItem("mots-ce2",JSON.stringify({d:[...selD],t:[...selT],q:+$("qty").value||5,hint:$("optHint").checked,nr:$("optNoRepeat").checked,sort:$("optSort").checked}))}catch(e){}
+}
+
+function mkChip(parent,text,pressed,cls,onclick,color){
+  const b=document.createElement("button");
+  b.className="chip "+(cls||""); b.textContent=text; b.type="button";
+  b.setAttribute("aria-pressed",pressed);
+  if(color) b.style.setProperty("--c",color);
+  b.onclick=onclick; parent.appendChild(b); return b;
+}
+
+function renderChips(){
+  const dc=$("dictChips"); dc.innerHTML="";
+  mkChip(dc, selD.size===DICTS.length?"✓ Toutes":"Toutes", selD.size===DICTS.length, "all", ()=>{selD=new Set(selD.size===DICTS.length?[]:DICTS);onFilter()});
+  DICTS.forEach(d=>mkChip(dc,"Dictée "+d,selD.has(d),"",()=>{selD.has(d)?selD.delete(d):selD.add(d);onFilter()}));
+
+  const tc=$("typeChips"); tc.innerHTML="";
+  mkChip(tc, selT.size===TYPES.length?"✓ Tous":"Tous", selT.size===TYPES.length, "all", ()=>{selT=new Set(selT.size===TYPES.length?[]:TYPES.map(t=>t.k));onFilter()});
+  TYPES.forEach(t=>{
+    const n=WORDS.filter(w=>w.t===t.k).length; if(!n) return;
+    mkChip(tc,t.label,selT.has(t.k),"t",()=>{selT.has(t.k)?selT.delete(t.k):selT.add(t.k);onFilter()},t.c);
+  });
+
+  const qc=$("qtyChips"); qc.innerHTML="";
+  [1,3,5,10,20].forEach(q=>mkChip(qc,q,+$("qty").value===q,"",()=>{$("qty").value=q;save();renderChips()}));
+  mkChip(qc,"Tous",false,"all",()=>{$("qty").value=pool().length||1;save();renderChips()});
+}
+
+const filtered = () => WORDS.filter(w=>selD.has(w.d)&&selT.has(w.t));
+const pool = () => { const f=filtered(); return $("optNoRepeat").checked ? f.filter(w=>!drawn.has(w.n)) : f; };
+
+function updateInfo(){
+  const f=filtered(), p=pool();
+  $("dictInfo").textContent = selD.size ? "" : "(choisis au moins une dictée)";
+  let t = `${f.length} mot${f.length>1?"s":""} possible${f.length>1?"s":""}`;
+  if($("optNoRepeat").checked && drawn.size) t += ` · ${p.length} pas encore tiré${p.length>1?"s":""}`;
+  $("poolInfo").textContent = t;
+  $("draw").disabled = f.length===0;
+}
+function onFilter(){ drawn.clear(); save(); renderChips(); updateInfo(); }
+
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; }
+
+let frVoice=null;
+function pickVoice(){ try{ const v=speechSynthesis.getVoices(); frVoice=v.find(x=>/^fr[-_]FR/i.test(x.lang))||v.find(x=>/^fr/i.test(x.lang))||null; }catch(e){} }
+try{ pickVoice(); speechSynthesis.addEventListener("voiceschanged",pickVoice); }catch(e){}
+function say(text){
+  try{
+    const u=new SpeechSynthesisUtterance(text.replace(/\s*\/\s*/g,", "));
+    u.lang="fr-FR"; if(frVoice) u.voice=frVoice; u.rate=.75;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){ toast("Le son n'est pas disponible sur cet appareil."); }
+}
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove("on"),2200); }
+function boom(el,emojis){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const r=el.getBoundingClientRect();
+  for(let i=0;i<9;i++){
+    const s=document.createElement("span"); s.className="boom"; s.textContent=emojis[i%emojis.length];
+    s.style.left=(r.left+r.width/2)+"px"; s.style.top=(r.top+r.height/2)+"px";
+    s.style.setProperty("--x",(Math.random()*240-120)+"px"); s.style.setProperty("--y",(-60-Math.random()*140)+"px"); s.style.setProperty("--r",(Math.random()*360-180)+"deg");
+    document.body.appendChild(s); setTimeout(()=>s.remove(),1000);
+  }
+}
+
+function showCards(list){
+  current=list; results={};
+  const st=$("stage"); st.innerHTML="";
+  if(!list.length){ st.innerHTML='<div class="empty">Plus aucun mot à tirer avec ces choix ! Appuie sur « Tout remettre à zéro » 🧹</div>'; }
+  else{
+    const g=document.createElement("div"); g.className="grid";
+    list.forEach((w,i)=>g.appendChild(mkCard(w,i)));
+    st.appendChild(g);
+  }
+  $("revealAll").disabled=!list.length;
+  updateScore(); updateInfo();
+}
+
+function mkCard(w,i){
+  const c=document.createElement("div"); c.className="card"; c.tabIndex=0; c.setAttribute("role","button");
+  c.style.animationDelay=(i*60)+"ms"; c.style.setProperty("--c",typeColor(w.t));
+  c.setAttribute("aria-label","Mot numéro "+w.n+", appuie pour retourner");
+  const hint=$("optHint").checked?`<div class="hint"><span class="badge">Dictée ${w.d}</span><span class="badge">${w.t}</span></div>`:"";
+  c.innerHTML=`<div class="inner">
+    <div class="face front"><div class="lbl">Mot n°</div><div class="n">${w.n}</div>${hint}<button class="say listen" type="button" aria-label="Écouter le mot sans le voir">🔊 Écouter</button><div class="tap">👆 touche la carte pour voir le mot</div></div>
+    <div class="face back"><div class="w"></div>
+      <div class="meta"><span class="badge" style="--c:${typeColor(w.t)}">${w.t}</span> · dictée ${w.d} · n° ${w.n}</div>
+      <div class="judge"><span class="y" data-j="ok">😀 Je savais</span><span class="no" data-j="ko">🤔 À revoir</span></div>
+      <button class="say" type="button" aria-label="Écouter le mot">🔊</button>
+    </div></div>`;
+  c.querySelector(".w").textContent=w.m;
+  const flip=()=>{ c.classList.toggle("open"); c.setAttribute("aria-label", c.classList.contains("open")?"Mot : "+w.m:"Mot numéro "+w.n+", appuie pour retourner"); };
+  c.addEventListener("click",e=>{
+    const j=e.target.closest("[data-j]");
+    if(e.target.closest(".say")){ say(w.m); return; }
+    if(j && c.classList.contains("open")){
+      const v=j.dataset.j; results[w.n]=v;
+      c.classList.remove("done-ok","done-ko"); c.classList.add("done-"+v);
+      if(v==="ok"){missed.delete(w.n); boom(c,["⭐","🎉","✨"]);} else {missed.add(w.n);}
+      updateScore(); return;
+    }
+    flip();
+  });
+  c.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target===c){e.preventDefault();flip();} });
+  return c;
+}
+
+function updateScore(){
+  const ok=Object.values(results).filter(v=>v==="ok").length, ko=Object.values(results).filter(v=>v==="ko").length;
+  $("sOk").textContent=ok; $("sKo").textContent=ko;
+  $("score").hidden = current.length===0;
+  $("redo").disabled = missed.size===0;
+  $("redo").textContent = missed.size ? `🔁 Revoir les mots ratés (${missed.size})` : "🔁 Revoir les mots ratés";
+  if(current.length && ok+ko===current.length){
+    toast(ko===0?"Bravo, tout est réussi ! 🏆":`Série terminée : ${ok} sur ${current.length} ! 💪`);
+  }
+}
+
+$("draw").onclick=()=>{
+  let n=Math.max(1,Math.min(328,parseInt($("qty").value,10)||1));
+  $("qty").value=n;
+  let p=pool();
+  if(!p.length && $("optNoRepeat").checked){ drawn.clear(); p=pool(); toast("Tous les mots sont passés : on recommence ! 🔄"); }
+  let pick=shuffle(p).slice(0,n);
+  if(pick.length<n && pick.length) toast(`Il ne restait que ${pick.length} mot${pick.length>1?"s":""} à tirer.`);
+  pick.forEach(w=>drawn.add(w.n));
+  if($("optSort").checked) pick.sort((a,b)=>a.n-b.n);
+  save(); renderChips(); showCards(pick);
+};
+$("revealAll").onclick=()=>{
+  const cards=[...document.querySelectorAll(".card")];
+  const allOpen=cards.every(c=>c.classList.contains("open"));
+  cards.forEach(c=>c.classList.toggle("open",!allOpen));
+  $("revealAll").textContent=allOpen?"👀 Tout retourner":"🙈 Tout cacher";
+};
+$("redo").onclick=()=>{
+  const list=shuffle(WORDS.filter(w=>missed.has(w.n)));
+  $("revealAll").textContent="👀 Tout retourner";
+  showCards(list);
+};
+$("reset").onclick=()=>{ drawn.clear(); missed.clear(); current=[]; results={}; $("stage").innerHTML='<div class="empty">Appuie sur « Tirer au sort ! » 🎉</div>'; $("revealAll").disabled=true; $("revealAll").textContent="👀 Tout retourner"; updateScore(); updateInfo(); };
+["optHint","optNoRepeat","optSort"].forEach(id=>$(id).onchange=()=>{save();updateInfo();});
+$("qty").oninput=()=>{save();renderChips();};
+$("draw").addEventListener("click",()=>{$("revealAll").textContent="👀 Tout retourner";},true);
+
+renderChips(); updateInfo(); updateScore();
+</script>
+</body>
+</html>
 
